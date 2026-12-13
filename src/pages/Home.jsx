@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import usePageSetup from '../usePageSetup';
@@ -37,7 +37,25 @@ const tourEmbeds = [
 
 export default function Home() {
   const [activeTour, setActiveTour] = useState(0);
+  const [isTourExpanded, setIsTourExpanded] = useState(false);
   usePageSetup('Panchhi Royal Palace');
+
+  useEffect(() => {
+    if (!isTourExpanded) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') setIsTourExpanded(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isTourExpanded]);
 
   return (
     <>
@@ -93,6 +111,13 @@ export default function Home() {
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin">
             </iframe>
+            <button
+              type="button"
+              className="tour-expand"
+              onClick={() => setIsTourExpanded(true)}
+              aria-label="Expand 360° view to full screen">
+              <i className="fa-solid fa-expand"></i>
+            </button>
           </div>
           <div className="tour-controls">
             <button
@@ -114,6 +139,41 @@ export default function Home() {
             </button>
           </div>
         </div>
+        {isTourExpanded && (
+          <div className="tour-fullscreen" role="dialog" aria-modal="true" aria-label="Expanded 360° venue tour">
+            <iframe
+              src={`https://www.google.com/maps/embed?pb=${tourEmbeds[activeTour]}`}
+              title={`Expanded 360° virtual tour view ${activeTour + 1} of ${tourEmbeds.length}`}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin">
+            </iframe>
+            <button
+              type="button"
+              className="tour-fullscreen-close"
+              onClick={() => setIsTourExpanded(false)}
+              aria-label="Close full-screen 360° view">
+              <i className="fa-solid fa-xmark"></i>
+            </button>
+            <div className="tour-fullscreen-controls">
+              <button
+                type="button"
+                className="tour-control"
+                onClick={() => setActiveTour(index => (index - 1 + tourEmbeds.length) % tourEmbeds.length)}
+                aria-label="Previous 360° view">
+                <i className="fa-solid fa-arrow-left"></i>
+              </button>
+              <span className="tour-fullscreen-count">View {activeTour + 1} of {tourEmbeds.length}</span>
+              <button
+                type="button"
+                className="tour-control"
+                onClick={() => setActiveTour(index => (index + 1) % tourEmbeds.length)}
+                aria-label="Next 360° view">
+                <i className="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Testimonials */}
