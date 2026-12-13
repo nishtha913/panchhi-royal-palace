@@ -771,19 +771,6 @@ textarea {
   font-size: 1.1rem;
 }
 
-@media (max-width: 768px) {
-  .tour-carousel {
-    width: calc(100% + 2.5rem);
-    margin-left: -1.25rem;
-  }
-
-  .tour-carousel .map-container {
-    height: min(70vh, 560px);
-    min-height: 360px;
-    border-radius: 0;
-  }
-}
-
 /* =====================
    Footer
 ===================== */
