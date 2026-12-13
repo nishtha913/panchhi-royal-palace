@@ -3,6 +3,7 @@
 export const homeLinks = [
   { to: '/about', label: 'About' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/virtual-tour', label: '360° Tour' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact Us' },
 ];
@@ -11,6 +12,7 @@ export const pageLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/virtual-tour', label: '360° Tour' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -19,6 +21,7 @@ export const contactPageLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/virtual-tour', label: '360° Tour' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact' },
 ];
