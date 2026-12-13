@@ -735,7 +735,67 @@ textarea {
 }
 
 .tour-carousel .map-container {
+  position: relative;
   height: clamp(320px, 55vw, 560px);
+}
+
+.tour-expand,
+.tour-fullscreen-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-dark);
+  background: rgba(31, 42, 40, 0.85);
+  border: 1px solid rgba(244, 241, 234, 0.6);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+}
+
+.tour-expand {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.tour-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+}
+
+.tour-fullscreen iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tour-fullscreen-close {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  font-size: 1.3rem;
+}
+
+.tour-fullscreen-controls {
+  position: absolute;
+  right: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.tour-fullscreen-count {
+  min-width: 100px;
+  color: var(--on-dark);
+  text-align: center;
 }
 
 .tour-controls {
@@ -769,19 +829,6 @@ textarea {
   min-width: 100px;
   color: var(--ink);
   font-size: 1.1rem;
-}
-
-@media (max-width: 768px) {
-  .tour-carousel {
-    width: calc(100% + 2.5rem);
-    margin-left: -1.25rem;
-  }
-
-  .tour-carousel .map-container {
-    height: min(70vh, 560px);
-    min-height: 360px;
-    border-radius: 0;
-  }
 }
 
 /* =====================
