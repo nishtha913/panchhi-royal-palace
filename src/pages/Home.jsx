@@ -113,10 +113,9 @@ export default function Home() {
             </iframe>
             <button
               type="button"
-              className="tour-expand"
+              className="tour-open"
               onClick={() => setIsTourExpanded(true)}
-              aria-label="Expand 360° view to full screen">
-              <i className="fa-solid fa-expand"></i>
+              aria-label="Open 360° view full screen">
             </button>
           </div>
           <div className="tour-controls">
