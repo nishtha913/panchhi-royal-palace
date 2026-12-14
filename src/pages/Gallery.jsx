@@ -3,7 +3,7 @@ import Footer from '../components/Footer';
 import usePageSetup from '../usePageSetup';
 import { pageLinks } from '../links';
 
-const images = Array.from({ length: 18 }, (_, i) => `/images/gallery_page/grid-${i + 1}.jpeg`);
+const images = Array.from({ length: 22 }, (_, i) => `/images/gallery_page/grid-${i + 1}.jpeg`);
 
 export default function Gallery() {
   usePageSetup('Gallery | Panchhi Royal Palace', 'coloured-page');
