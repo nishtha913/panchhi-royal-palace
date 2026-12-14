@@ -715,12 +715,37 @@ textarea {
 }
 
 .map-container {
+  position: relative;
   width: 100%;
   height: 450px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+}
+
+.tour-carousel {
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+}
+
+.tour-controls {
+  display: grid;
+  grid-template-columns: 44px 120px 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.tour-count {
+  min-width: 120px;
+  color: var(--text);
+  font-family: 'Karla', sans-serif;
+  font-size: 0.95rem;
+  line-height: 44px;
+  text-align: center;
 }
 
 .map-container iframe {
@@ -763,6 +788,7 @@ textarea {
 
 .tour-open {
   position: absolute;
+  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -837,6 +863,15 @@ textarea {
 }
 
 @media (max-width: 576px) {
+  .tour-controls {
+    grid-template-columns: 44px 112px 44px;
+    gap: 0.75rem;
+  }
+
+  .tour-count {
+    min-width: 112px;
+  }
+
   .tour-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
