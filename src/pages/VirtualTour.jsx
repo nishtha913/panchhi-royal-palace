@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import PalaceNavbar from '../components/palace/Navbar';
+import PalaceFooter from '../components/palace/Footer';
 import usePageSetup from '../usePageSetup';
 import { pageLinks } from '../links';
 
@@ -43,7 +43,7 @@ export default function VirtualTour() {
 
   return (
     <>
-      <Navbar links={pageLinks} cta="book" />
+      <PalaceNavbar links={pageLinks} cta="book" />
       <section className="section virtual-tour-page">
         <h1 className="page-title">360° VIRTUAL TOUR</h1>
         <p className="section-subtitle">Explore Panchhi Royal Palace</p>
@@ -110,7 +110,7 @@ export default function VirtualTour() {
           </div>
         )}
       </section>
-      <Footer links={pageLinks} />
+      <PalaceFooter links={pageLinks} />
     </>
   );
 }

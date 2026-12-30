@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import ContactSection from '../components/ContactSection';
+import BanquetsNavbar from '../components/banquets/Navbar';
+import BanquetsFooter from '../components/banquets/Footer';
+import BanquetsContactSection from '../components/banquets/ContactSection';
 import usePageSetup from '../usePageSetup';
 import { homeLinks } from '../links';
 
 export default function Portal() {
-  usePageSetup('Panchhi Royal Palace | Welcome');
+  usePageSetup('Panchhi Banquets');
 
   return (
     <>
-      <Navbar links={[]} brand="Panchhi Banquets" cta="call" />
+      <BanquetsNavbar />
 
       <section className="hero portal-hero">
         <div className="hero-overlay">
@@ -43,12 +43,8 @@ export default function Portal() {
         </div>
       </section>
 
-      <ContactSection />
-      <Footer
-        links={[{ to: '/contact', label: 'Contact Us' }]}
-        brand="Panchhi Banquets"
-        showSocial={false}
-      />
+      <BanquetsContactSection />
+      <BanquetsFooter />
     </>
   );
 }

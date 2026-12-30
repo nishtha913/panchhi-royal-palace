@@ -1,22 +1,17 @@
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import AtriumNavbar from '../components/atrium/Navbar';
+import AtriumFooter from '../components/atrium/Footer';
 import usePageSetup from '../usePageSetup';
 
 export default function Atrium() {
-  usePageSetup('The Atrium | Panchhi Royal Palace');
+  usePageSetup('The Atrium');
 
   return (
     <>
-      <Navbar links={[]} brand="The Atrium" cta="call" />
+      <AtriumNavbar />
 
       <section className="hero atrium-hero" aria-label="The Atrium" />
 
-      <Footer
-        links={[{ to: '/contact', label: 'Contact Us' }]}
-        brand="The Atrium"
-        instagramUrl="https://www.instagram.com/_theatrium?knvt=MTdvOWh0ejA3YjIz"
-        showFacebook={false}
-      />
+      <AtriumFooter />
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import ContactSection from '../components/ContactSection';
+import PalaceNavbar from '../components/palace/Navbar';
+import PalaceFooter from '../components/palace/Footer';
+import PalaceContactSection from '../components/palace/ContactSection';
 import usePageSetup from '../usePageSetup';
 import { homeLinks } from '../links';
 
@@ -59,7 +59,7 @@ export default function Home() {
 
   return (
     <>
-      <Navbar links={homeLinks} cta="call" />
+      <PalaceNavbar links={homeLinks} cta="call" />
 
       {/* Hero Section */}
       <section className="hero">
@@ -203,9 +203,9 @@ export default function Home() {
         </div>
       </section>
 
-      <ContactSection />
+      <PalaceContactSection />
 
-      <Footer links={homeLinks} />
+      <PalaceFooter links={homeLinks} />
 
       {/* WhatsApp Chat */}
       <a

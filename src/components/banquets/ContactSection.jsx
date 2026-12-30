@@ -1,8 +1,8 @@
-import { MAP_SRC } from '../map';
+import { MAP_SRC } from '../../map';
 
-export default function ContactSection() {
+export default function BanquetsContactSection() {
   return (
-    <section id="contact" className="section contact">
+    <section id="contact" className="section contact banquets-contact">
       <div className="contact-info">
         <h2>Get in Touch</h2>
         <p className="contact-item"><i className="fa-solid fa-location-dot"></i> <span>Chamaria Road, Near Makrauli Toll Plaza, Rohtak</span></p>
@@ -12,11 +12,10 @@ export default function ContactSection() {
           <span>palacepanchhiroyal@gmail.com</span>
         </a>
       </div>
-
       <div className="map-container">
         <iframe
           src={MAP_SRC}
-          title="Panchhi Royal Palace location"
+          title="Panchhi Banquets location"
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade">

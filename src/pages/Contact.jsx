@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import PalaceNavbar from '../components/palace/Navbar';
+import PalaceFooter from '../components/palace/Footer';
 import usePageSetup from '../usePageSetup';
 import { contactPageLinks } from '../links';
 import { MAP_SRC } from '../map';
@@ -110,7 +110,7 @@ export default function Contact() {
 
   return (
     <>
-      <Navbar links={contactPageLinks} cta="call" />
+      <PalaceNavbar links={contactPageLinks} cta="call" />
 
       {/* ================= CONTACT TITLE ================= */}
 
@@ -156,7 +156,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <Footer links={contactPageLinks} />
+      <PalaceFooter links={contactPageLinks} />
     </>
   );
 }

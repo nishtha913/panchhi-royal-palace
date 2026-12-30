@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import PalaceNavbar from '../components/palace/Navbar';
+import PalaceFooter from '../components/palace/Footer';
 import usePageSetup from '../usePageSetup';
 import { pageLinks } from '../links';
 
@@ -93,7 +93,7 @@ export default function Faqs() {
 
   return (
     <>
-      <Navbar links={pageLinks} cta="book" />
+      <PalaceNavbar links={pageLinks} cta="book" />
 
       {/* ================= FAQs ================= */}
 
@@ -107,7 +107,7 @@ export default function Faqs() {
         </div>
       </section>
 
-      <Footer links={pageLinks} />
+      <PalaceFooter links={pageLinks} />
     </>
   );
 }

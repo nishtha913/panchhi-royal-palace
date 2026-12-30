@@ -1,5 +1,5 @@
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import PalaceNavbar from '../components/palace/Navbar';
+import PalaceFooter from '../components/palace/Footer';
 import usePageSetup from '../usePageSetup';
 import { pageLinks } from '../links';
 
@@ -10,7 +10,7 @@ export default function Gallery() {
 
   return (
     <>
-      <Navbar links={pageLinks} cta="book" />
+      <PalaceNavbar links={pageLinks} cta="book" />
 
       {/* ================= GALLERY TITLE ================= */}
 
@@ -24,7 +24,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <Footer links={pageLinks} />
+      <PalaceFooter links={pageLinks} />
     </>
   );
 }

@@ -1487,6 +1487,45 @@ button:disabled {
   .hero p {
     font-size: 1.25rem;
   }
+
+  .palace-navbar .desktop-nav {
+    visibility: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .palace-navbar .menu-toggle {
+    display: block;
+  }
+
+  .palace-navbar .mobile-menu.show {
+    max-height: 600px;
+  }
+}
+
+.palace-navbar .desktop-nav {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.palace-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.palace-nav-actions .menu-toggle {
+  flex: 0 0 auto;
+}
+
+.palace-navbar.navbar-compact .desktop-nav {
+  visibility: hidden;
+  position: absolute;
+}
+
+.palace-navbar.navbar-compact .menu-toggle {
+  display: block;
 }
 
 @media (max-width: 900px) {
