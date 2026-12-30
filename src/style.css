@@ -175,17 +175,35 @@ textarea {
   background: var(--bg-dark);
 }
 
-.mobile-venues > span {
+.mobile-venues summary {
   display: block;
-  padding: 1rem 1.25rem 0.4rem;
+  padding: 1rem 1.25rem;
   color: var(--text-light);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
 }
 
-.mobile-venues a {
+.mobile-venues summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-venues summary i {
+  margin-left: 0.45rem;
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+}
+
+.mobile-venues details[open] summary i {
+  transform: rotate(180deg);
+}
+
+.mobile-venues details > a {
+  display: block;
   padding-left: 2rem;
 }
 

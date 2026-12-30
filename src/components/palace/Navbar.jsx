@@ -53,7 +53,7 @@ export default function PalaceNavbar({ links, cta = 'book' }) {
     };
   }, [links.length]);
 
-  const maxHeight = open && menuRef.current ? `${menuRef.current.scrollHeight}px` : '0';
+  const maxHeight = open ? '700px' : '0';
 
   return (
     <header className={`navbar palace-navbar${compactNav ? ' navbar-compact' : ''}`} ref={headerRef}>
@@ -104,10 +104,12 @@ export default function PalaceNavbar({ links, cta = 'book' }) {
               </NavLink>
             ))}
             <div className="mobile-venues">
-              <span>Our Venues</span>
-              <NavLink to="/" onClick={() => setOpen(false)}>Panchhi Banquets</NavLink>
-              <NavLink to="/panchhi-royal-palace" onClick={() => setOpen(false)}>Panchhi Royal Palace</NavLink>
-              <NavLink to="/the-atrium" onClick={() => setOpen(false)}>The Atrium</NavLink>
+              <details>
+                <summary>Our Venues <i className="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <NavLink to="/" onClick={() => setOpen(false)}>Panchhi Banquets</NavLink>
+                <NavLink to="/panchhi-royal-palace" onClick={() => setOpen(false)}>Panchhi Royal Palace</NavLink>
+                <NavLink to="/the-atrium" onClick={() => setOpen(false)}>The Atrium</NavLink>
+              </details>
             </div>
           </div>
         </>
