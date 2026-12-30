@@ -9,7 +9,7 @@ export const homeLinks = [
 ];
 
 export const pageLinks = [
-  { to: '/', label: 'Home' },
+  { to: '/panchhi-royal-palace', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/virtual-tour', label: '360° Tour' },
@@ -18,7 +18,7 @@ export const pageLinks = [
 ];
 
 export const contactPageLinks = [
-  { to: '/', label: 'Home' },
+  { to: '/panchhi-royal-palace', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/virtual-tour', label: '360° Tour' },

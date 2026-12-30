@@ -25,6 +25,7 @@ function EnquiryForm() {
     if (
       !form.elements.name.value.trim() ||
       !form.elements.phone.value.trim() ||
+      !form.elements.venue.value ||
       !form.elements.date.value ||
       !form.elements.eventType.value.trim() ||
       !form.elements.guests.value
@@ -65,6 +66,15 @@ function EnquiryForm() {
 
       <div className="form-row">
         <input type="email" name="email" placeholder="Email Address" />
+        <select name="venue" required defaultValue="">
+          <option value="">Venue *</option>
+          <option value="Panchhi Royal Palace">Panchhi Royal Palace</option>
+          <option value="The Atrium">The Atrium</option>
+        </select>
+      </div>
+
+      <div className="form-row form-row-three">
+        <input type="date" name="date" required min={today()} defaultValue={today()} />
         {/* When "Other" is picked, the text box below carries the eventType value instead */}
         <select
           name={otherEvent ? 'eventTypeChoice' : 'eventType'}
@@ -80,16 +90,12 @@ function EnquiryForm() {
           <option>Birthday</option>
           <option>Other</option>
         </select>
+        <input type="number" name="guests" placeholder="Expected Guests *" required />
       </div>
 
       {otherEvent && (
         <input type="text" name="eventType" placeholder="Please specify event type *" required autoFocus />
       )}
-
-      <div className="form-row">
-        <input type="date" name="date" required min={today()} defaultValue={today()} />
-        <input type="number" name="guests" placeholder="Expected Guests *" required />
-      </div>
 
       <textarea name="message" placeholder="Message / Special Requirements"></textarea>
 

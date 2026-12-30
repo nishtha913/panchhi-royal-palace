@@ -111,6 +111,84 @@ textarea {
   color: var(--accent);
 }
 
+.venues-dropdown {
+  position: relative;
+  display: inline-block;
+  margin-left: 2.5rem;
+  font-family: 'Karla', sans-serif;
+}
+
+.venues-dropdown summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.venues-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.venues-dropdown[open] summary,
+.venues-dropdown summary:hover {
+  color: var(--accent);
+}
+
+.venues-dropdown summary i {
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+}
+
+.venues-dropdown[open] summary i {
+  transform: rotate(180deg);
+}
+
+.venues-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 1.25rem);
+  left: 0;
+  min-width: 230px;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-md);
+}
+
+.desktop-nav .venues-dropdown-menu a {
+  display: block;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.desktop-nav .venues-dropdown-menu a:hover,
+.desktop-nav .venues-dropdown-menu a.active {
+  background: var(--bg-dark);
+}
+
+.mobile-venues > span {
+  display: block;
+  padding: 1rem 1.25rem 0.4rem;
+  color: var(--text-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mobile-venues a {
+  padding-left: 2rem;
+}
+
 /* Call button */
 .call-btn {
   background: var(--accent);
@@ -204,6 +282,33 @@ textarea {
   display: flex;
 }
 
+.hero.portal-hero {
+  background-image: url("/images/portal-hero.jpeg");
+}
+
+.hero.atrium-hero {
+  background-image: url("/images/atrium-hero.jpeg");
+  min-height: 0;
+  aspect-ratio: 1600 / 921;
+  background-size: 100% 100%;
+}
+
+.portal-hero .hero-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(8, 14, 13, 0.86) 0%,
+    rgba(8, 14, 13, 0.76) 55%,
+    rgba(8, 14, 13, 0.84) 100%
+  );
+}
+
+.portal-hero h1,
+.portal-hero .portal-tagline {
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
 .hero-overlay {
   background: linear-gradient(to top, rgba(20, 32, 30, 0.88) 0%, rgba(20, 32, 30, 0.68) 55%, rgba(20, 32, 30, 0.55) 100%);
   flex: 1;
@@ -251,6 +356,98 @@ textarea {
 .hero-actions a:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.portal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 1120px);
+  gap: 2rem;
+}
+
+.hero-actions a.portal-action {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(6.5rem, auto) 1.5rem;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 120px;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(244, 241, 234, 0.75);
+  border-radius: 1.25rem;
+  background: rgba(10, 18, 17, 0.88);
+  text-align: left;
+  color: var(--on-dark) !important;
+}
+
+.hero-actions a.portal-action {
+  text-transform: uppercase;
+}
+
+.hero-actions a.portal-action,
+.hero-actions a.portal-action:hover {
+  text-decoration: none;
+}
+
+.hero-actions a.portal-action-existing {
+  grid-template-columns: 3.5rem minmax(0, 1fr) 1.5rem;
+}
+
+.portal-action-icon {
+  color: var(--gold);
+  font-size: 2.4rem;
+  text-align: center;
+}
+
+.portal-palace-icon {
+  width: 3.5rem;
+  height: 3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-atrium-icon {
+  width: 3.5rem;
+  height: 3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-action-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+}
+
+.portal-action-status {
+  border-left: 1px solid rgba(244, 241, 234, 0.65);
+  padding-left: 1.25rem;
+  color: #dfc587;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+}
+
+.portal-action-arrow {
+  font-size: 1.35rem;
+  transition: transform 0.3s ease;
+}
+
+.hero-actions a.portal-action:hover {
+  background: rgba(10, 18, 17, 0.96);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.portal-action:hover .portal-action-arrow {
+  transform: translateX(5px);
 }
 
 .btn-primary {
@@ -1211,6 +1408,10 @@ footer a:hover {
   margin-bottom: 1rem;
 }
 
+.form-row-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /* Focus State */
 .enquiry form input:focus,
 .enquiry form select:focus,
@@ -1272,6 +1473,14 @@ button:disabled {
     margin-left: 1.5rem;
     letter-spacing: 0.14em;
   }
+
+  .venues-dropdown {
+    margin-left: 1.5rem;
+  }
+
+  .venues-dropdown summary {
+    letter-spacing: 0.14em;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -1287,6 +1496,10 @@ button:disabled {
 
   .menu-toggle {
     display: block;
+  }
+
+  .mobile-menu.show {
+    max-height: 600px;
   }
 }
 
@@ -1306,6 +1519,10 @@ button:disabled {
   }
 
   .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-three {
     grid-template-columns: 1fr;
   }
 
@@ -1339,6 +1556,42 @@ button:disabled {
     width: 100%;
     justify-content: center;
     margin: 0;
+  }
+
+  .hero-actions.portal-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .hero-actions a.portal-action {
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(5.5rem, auto) 1.25rem;
+    min-height: 96px;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+
+  .hero-actions a.portal-action-existing {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1.25rem;
+  }
+
+  .portal-action-icon {
+    font-size: 1.8rem;
+  }
+
+  .portal-palace-icon {
+    width: 2.5rem;
+    height: 2.25rem;
+  }
+
+  .portal-atrium-icon {
+    width: 2.5rem;
+    height: 2.25rem;
+  }
+
+  .portal-action-status {
+    padding-left: 0.8rem;
+    font-size: 0.7rem;
   }
 
   .section {

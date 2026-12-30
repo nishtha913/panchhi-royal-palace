@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ContactSection from '../components/ContactSection';
 import usePageSetup from '../usePageSetup';
 import { homeLinks } from '../links';
-import { MAP_SRC } from '../map';
 
 // TODO: replace these placeholders with real guest reviews before going live
 const stats = [
@@ -203,27 +203,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="section contact">
-        <div className="contact-info">
-          <h2>Get in Touch</h2>
-          <p className="contact-item"><i className="fa-solid fa-location-dot"></i> <span>Chamaria Road, Near Makrauli Toll Plaza, Rohtak</span></p>
-          <p className="contact-item"><i className="fa-solid fa-phone"></i> <span>+91-84108-55000</span></p>
-          <a href="mailto:palacepanchhiroyal@gmail.com" className="contact-item">
-            <i className="fa-solid fa-envelope"></i>
-            <span>palacepanchhiroyal@gmail.com</span>
-          </a>
-        </div>
-
-        <div className="map-container">
-          <iframe
-            src={MAP_SRC}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </section>
+      <ContactSection />
 
       <Footer links={homeLinks} />
 
